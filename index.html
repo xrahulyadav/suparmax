@@ -6,7 +6,10 @@
   <title>xyzai.me — Rahul Yadav</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <!-- Markdown & Sanitizer Libraries -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
   <style>
     :root {
       --bg-primary: #fbfbfd;
@@ -308,13 +311,20 @@
 
     .ai-card {
       width: 100%;
-      background: rgba(255, 255, 255, 0.78);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
+      background: rgba(255, 255, 255, 0.84);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
       border: 1px solid rgba(0, 0, 0, 0.06);
       border-radius: 22px;
-      padding: 16px 20px;
+      padding: 18px 22px;
       box-shadow: 0 6px 24px -8px rgba(0, 0, 0, 0.05);
+    }
+
+    .ai-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
     }
 
     .ai-label {
@@ -323,12 +333,27 @@
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: #86868b;
-      margin-bottom: 8px;
+    }
+
+    .copy-msg-btn {
+      background: transparent;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      border-radius: 980px;
+      padding: 3px 10px;
+      font-size: 11px;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .copy-msg-btn:hover {
+      background: #ffffff;
+      color: var(--text-primary);
     }
 
     /* Collapsible Thinking Accordion */
     .thinking-details {
-      margin-bottom: 12px;
+      margin-bottom: 14px;
       background: rgba(245, 245, 247, 0.85);
       border: 1px solid rgba(0, 0, 0, 0.05);
       border-radius: 14px;
@@ -364,12 +389,156 @@
       overflow-y: auto;
     }
 
+    /* ChatGPT / Gemini Style Rich Markdown Formatting */
     .ai-answer {
-      font-size: 14.5px;
-      line-height: 1.65;
+      font-size: 15px;
+      line-height: 1.68;
       color: var(--text-primary);
-      white-space: pre-wrap;
       word-break: break-word;
+    }
+
+    .ai-answer > *:first-child { margin-top: 0; }
+    .ai-answer > *:last-child { margin-bottom: 0; }
+
+    .ai-answer p {
+      margin-bottom: 12px;
+    }
+
+    .ai-answer h1, .ai-answer h2, .ai-answer h3, .ai-answer h4 {
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin: 18px 0 8px;
+      color: #1d1d1f;
+    }
+
+    .ai-answer h1 { font-size: 1.35em; }
+    .ai-answer h2 { font-size: 1.2em; }
+    .ai-answer h3 { font-size: 1.08em; }
+
+    .ai-answer strong {
+      font-weight: 600;
+      color: #000000;
+    }
+
+    .ai-answer ul, .ai-answer ol {
+      margin: 8px 0 14px 22px;
+    }
+
+    .ai-answer li {
+      margin-bottom: 6px;
+    }
+
+    .ai-answer blockquote {
+      border-left: 3px solid rgba(0, 0, 0, 0.2);
+      padding-left: 14px;
+      margin: 12px 0;
+      color: var(--text-secondary);
+      font-style: italic;
+    }
+
+    .ai-answer hr {
+      border: none;
+      border-top: 1px solid rgba(0, 0, 0, 0.08);
+      margin: 16px 0;
+    }
+
+    /* Clean Apple-Style Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 14px 0;
+      border-radius: 14px;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      background: #ffffff;
+    }
+
+    .ai-answer table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      text-align: left;
+    }
+
+    .ai-answer th {
+      background: #f5f5f7;
+      font-weight: 600;
+      color: #1d1d1f;
+      padding: 10px 14px;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    }
+
+    .ai-answer td {
+      padding: 10px 14px;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+      color: #2c2c2e;
+    }
+
+    .ai-answer tr:last-child td {
+      border-bottom: none;
+    }
+
+    .ai-answer tr:hover td {
+      background: rgba(245, 245, 247, 0.5);
+    }
+
+    /* Inline Code & Code Blocks */
+    .ai-answer code {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
+      background: rgba(0, 0, 0, 0.06);
+      padding: 2px 6px;
+      border-radius: 6px;
+      color: #1d1d1f;
+    }
+
+    .code-block-wrap {
+      margin: 14px 0;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #1d1d1f;
+      color: #f5f5f7;
+      box-shadow: 0 8px 20px -8px rgba(0, 0, 0, 0.2);
+    }
+
+    .code-block-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 14px;
+      background: #2c2c2e;
+      font-size: 11px;
+      color: #a1a1a6;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .code-copy-btn {
+      background: rgba(255, 255, 255, 0.1);
+      border: none;
+      color: #ffffff;
+      padding: 3px 10px;
+      border-radius: 6px;
+      font-size: 11px;
+      cursor: pointer;
+    }
+
+    .code-copy-btn:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .ai-answer pre {
+      margin: 0;
+      padding: 14px 16px;
+      overflow-x: auto;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .ai-answer pre code {
+      background: transparent;
+      padding: 0;
+      color: #f5f5f7;
+      border-radius: 0;
     }
 
     /* Floating Apple Glass Composer */
@@ -649,6 +818,64 @@
     let chatHistory = [];
     let isGenerating = false;
 
+    // Configure Marked for ChatGPT/Gemini style tables & breaks
+    if (window.marked) {
+      marked.setOptions({
+        breaks: true,
+        gfm: true
+      });
+    }
+
+    function renderMarkdown(rawText) {
+      if (!window.marked || !window.DOMPurify) {
+        const div = document.createElement("div");
+        div.textContent = rawText;
+        return div.innerHTML;
+      }
+      const rawHtml = marked.parse(rawText);
+      const cleanHtml = DOMPurify.sanitize(rawHtml);
+
+      // Wrap tables and code blocks nicely
+      const temp = document.createElement("div");
+      temp.innerHTML = cleanHtml;
+
+      temp.querySelectorAll("table").forEach((table) => {
+        const wrapper = document.createElement("div");
+        wrapper.className = "table-wrap";
+        table.parentNode.insertBefore(wrapper, table);
+        wrapper.appendChild(table);
+      });
+
+      temp.querySelectorAll("pre").forEach((pre) => {
+        const codeEl = pre.querySelector("code");
+        const langClass = codeEl ? Array.from(codeEl.classList).find((c) => c.startsWith("language-")) : "";
+        const lang = langClass ? langClass.replace("language-", "") : "code";
+
+        const wrap = document.createElement("div");
+        wrap.className = "code-block-wrap";
+        wrap.innerHTML = `
+          <div class="code-block-header">
+            <span>${lang}</span>
+            <button type="button" class="code-copy-btn">Copy</button>
+          </div>
+        `;
+        pre.parentNode.insertBefore(wrap, pre);
+        wrap.appendChild(pre);
+      });
+
+      return temp.innerHTML;
+    }
+
+    // Delegate code copy buttons
+    chatInner.addEventListener("click", async (e) => {
+      if (e.target.classList.contains("code-copy-btn")) {
+        const codeText = e.target.closest(".code-block-wrap").querySelector("code").innerText;
+        await navigator.clipboard.writeText(codeText);
+        e.target.textContent = "Copied";
+        setTimeout(() => { e.target.textContent = "Copy"; }, 1600);
+      }
+    });
+
     const WELCOME_HTML = `
       <div class="welcome-screen" id="welcomeScreen">
         <div class="status-pill">
@@ -691,14 +918,14 @@
         if (msg.role === "user") {
           appendUserBubble(msg.content);
         } else if (msg.role === "assistant") {
-          const ui = appendAICard();
+          const ui = appendAICard(msg.content);
           if (msg.thinking) {
             ui.thinkingDetails.style.display = "block";
             ui.thinkStatus.textContent = "Thought process";
             ui.thinkingDetails.removeAttribute("open");
             ui.thinkingContent.textContent = msg.thinking;
           }
-          ui.aiAnswer.textContent = msg.content;
+          ui.aiAnswer.innerHTML = renderMarkdown(msg.content);
         }
       });
       scrollToBottom(true);
@@ -729,12 +956,15 @@
       chatInner.appendChild(userRow);
     }
 
-    function appendAICard() {
+    function appendAICard(initialText = "") {
       const aiRow = document.createElement("div");
       aiRow.className = "msg-row ai";
       aiRow.innerHTML = `
         <div class="ai-card">
-          <div class="ai-label">XYZAI · Nemotron 3.5</div>
+          <div class="ai-header">
+            <div class="ai-label">XYZAI · Nemotron 3.5</div>
+            <button type="button" class="copy-msg-btn">Copy</button>
+          </div>
           <details class="thinking-details" open style="display:none;">
             <summary><span class="think-status">Thinking...</span><span>▾</span></summary>
             <div class="thinking-content"></div>
@@ -743,11 +973,21 @@
         </div>
       `;
       chatInner.appendChild(aiRow);
+
+      const copyMsgBtn = aiRow.querySelector(".copy-msg-btn");
+      copyMsgBtn.dataset.raw = initialText;
+      copyMsgBtn.addEventListener("click", async () => {
+        await navigator.clipboard.writeText(copyMsgBtn.dataset.raw || "");
+        copyMsgBtn.textContent = "Copied";
+        setTimeout(() => { copyMsgBtn.textContent = "Copy"; }, 1600);
+      });
+
       return {
         thinkingDetails: aiRow.querySelector(".thinking-details"),
         thinkStatus: aiRow.querySelector(".think-status"),
         thinkingContent: aiRow.querySelector(".thinking-content"),
         aiAnswer: aiRow.querySelector(".ai-answer"),
+        copyMsgBtn
       };
     }
 
@@ -854,7 +1094,8 @@
                   ui.thinkingDetails.removeAttribute("open");
                 }
                 fullAnswer += delta.content;
-                ui.aiAnswer.textContent = fullAnswer;
+                ui.aiAnswer.innerHTML = renderMarkdown(fullAnswer);
+                ui.copyMsgBtn.dataset.raw = fullAnswer;
               }
               scrollToBottom();
             } catch (e) {}

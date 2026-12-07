@@ -638,8 +638,7 @@
   </div>
 
   <script>
-    // APNA CLOUDFLARE WORKER URL YAHAN DALEIN:
-    const WORKER_URL = "https://your-worker-name.workers.dev";
+    const WORKER_URL = "https://r.ecom-b6b.workers.dev";
     const STORAGE_KEY = "xyzai_chat_history_v1";
 
     const chatContainer = document.getElementById("chatContainer");
@@ -666,14 +665,12 @@
       </div>
     `;
 
-    // LocalStorage mein history save karein
     function saveHistory() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(chatHistory));
       } catch (e) {}
     }
 
-    // Page load par saved history wapas layein
     function loadHistory() {
       try {
         const saved = localStorage.getItem(STORAGE_KEY);
@@ -707,7 +704,6 @@
       scrollToBottom(true);
     }
 
-    // Soft New Chat (Bina Page Reload Kiye)
     function startNewChat() {
       if (isGenerating) return;
       chatHistory = [];
@@ -765,13 +761,11 @@
       }
     }
 
-    // Auto-resize textarea
     promptInput.addEventListener("input", () => {
       promptInput.style.height = "auto";
       promptInput.style.height = Math.min(promptInput.scrollHeight, 140) + "px";
     });
 
-    // Enter to send, Shift+Enter for new line
     promptInput.addEventListener("keydown", (e) => {
       if (e.key === "Enter" && !e.shiftKey) {
         e.preventDefault();
@@ -796,7 +790,6 @@
       isGenerating = true;
       sendBtn.disabled = true;
 
-      // Save & render user message
       chatHistory.push({ role: "user", content: text });
       saveHistory();
       appendUserBubble(text);
@@ -805,7 +798,6 @@
       promptInput.style.height = "auto";
       scrollToBottom();
 
-      // Render AI card
       const ui = appendAICard();
       scrollToBottom();
 
@@ -869,7 +861,6 @@
           }
         }
 
-        // Save assistant response to localStorage
         chatHistory.push({
           role: "assistant",
           thinking: fullThinking,
@@ -889,7 +880,6 @@
       }
     }
 
-    // Modal Logic
     const modal = document.getElementById("followModal");
     const openBtn = document.getElementById("openFollowModal");
     const closeBtn = document.getElementById("closeFollowModal");
@@ -919,7 +909,6 @@
       }
     });
 
-    // Initialize saved chat on load
     loadHistory();
   </script>
 </body>

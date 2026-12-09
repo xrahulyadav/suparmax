@@ -1,1 +1,1 @@
-# suparmax suparmax.com
+Calculate your exact take-home pay, convert hourly wages into annual salaries, and plan your personal finances effortlessly with https://suparmax.com — a fast, free online suite of financial utility calculators. Built for job seekers, freelancers, and everyday professionals, suparmax.com delivers instant, accurate income breakdowns and state-specific wage calculations without cluttered interfaces or hidden paywalls. Visit https://suparmax.com to simplify your salary math and make smarter financial decisions in seconds.
